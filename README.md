@@ -50,8 +50,9 @@ https://raw.githubusercontent.com/lqzhou123/qx-rules/main/DirectAllowlist.list, 
 
 回退时可恢复切换前的 QX 配置副本，包括原有的订阅和本地规则。以下是本仓库早期的 AD 精简资源，旧版分流使用 `force-policy=reject`。[旧版分流](https://raw.githubusercontent.com/lqzhou123/qx-rules/main/116_AdvertisingLite.list) · [旧版重写](https://raw.githubusercontent.com/lqzhou123/qx-rules/main/127_AdvertisingLite.conf)
 
-### 新版沿用的 AD 精简调整
+### 合并版的广告分流调整
 
+- 2026-11-30 移除 `sysdig.com` 后缀拦截。Sysdig 云控制台等子域名可按使用者的其他分流规则处理。 [ACL4SSR 对应修正](https://github.com/ACL4SSR/ACL4SSR/commit/53cfe4d62a042ecc47d48a88708a2207d4fb4afa) · [Sysdig 服务端点](https://docs.sysdig.com/en/administration/saas-regions-and-ip-ranges/)
 - OpenX 分流收窄为 `openx.net`、`openxenterprise.com` 和 `openxmarket.asia` 三个域名后缀，避免误拦 OpenXLab。 [ACL4SSR 的修正](https://github.com/ACL4SSR/ACL4SSR/commit/431a0bdd5ff58f7544a73cf23d7f623ebaf5930e)
 - 移除 `wixsite.com` 关键词规则，避免把整个 Wix 免费托管域纳入拒绝范围。 [Wix 域名说明](https://support.wix.com/en/article/about-domains)
 - 新增小红书开屏素材域名 `ads-img-bak.xhscdn.com`、`ads-vp5.xhscdn.com`，以及领页广告竞价域名 `bid.shanghailingye.cn`，均按精确主机匹配。 [秋风小红书变更](https://github.com/TG-Twilight/AWAvenue-Ads-Rule/commit/a5af99ea6ed76facd752428cd684dad1f12e21bf) · [秋风领页变更](https://github.com/TG-Twilight/AWAvenue-Ads-Rule/commit/02737455da627c55b636e26057a422df9a59df01) · [anti-AD 规则对照](https://github.com/privacy-protection-tools/anti-AD/blob/master/anti-ad-quanx.txt)
